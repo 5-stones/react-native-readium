@@ -45,7 +45,7 @@ yarn add react-native-readium react-native-nitro-modules
 | Platform | Requirements                                                                                                             |
 | -------- | ------------------------------------------------------------------------------------------------------------------------ |
 | iOS      | iOS 15.1+, Xcode 16.4+. Add Readium's spec repo and the `readium_pods` / `readium_post_install` helpers to your Podfile. |
-| Android  | `compileSdkVersion` 31+, JDK 17, Kotlin 2.3.20+.                                                                         |
+| Android  | `compileSdkVersion` 37+, JDK 17, Kotlin 2.3.20+.                                                                         |
 | Web      | `file.url` points to the `manifest.json` of an unpacked EPUB served over HTTP.                                           |
 
 See [Installation](https://5-stones.github.io/react-native-readium/docs/getting-started/installation) for the

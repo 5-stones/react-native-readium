@@ -38,7 +38,7 @@ def reactNativeArchitectures() {
 }
 
 // Must match the Readium version react-native-readium is built against.
-def readium_version = '3.3.0'
+def readium_version = '3.4.0'
 
 android {
   compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
