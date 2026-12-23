@@ -33,6 +33,7 @@ import org.readium.r2.shared.util.mediatype.MediaType as ReadiumMediaType
 import org.readium.r2.navigator.Decoration as ReadiumDecoration
 
 import org.readium.adapter.pdfium.navigator.PdfiumPreferences as ReadiumPdfPreferences
+import org.readium.adapter.pdfium.navigator.PdfiumDefaults
 import org.readium.adapter.pdfium.navigator.PdfiumEngineProvider
 
 import android.util.Log
@@ -88,12 +89,23 @@ internal fun nitroPreferencesToEpub(prefs: Preferences): ReadiumEpubPreferences 
   }
 }
 
+/**
+ * The PDF engine, scrolling unless `preferences.scroll` is `false`.
+ *
+ * Readium itself defaults to pages. This is a default rather than an initial
+ * preference because each new set of preferences replaces the last, so one
+ * that leaves `scroll` out would otherwise switch the reader to pages.
+ */
+internal fun pdfEngineProvider(): PdfiumEngineProvider =
+  PdfiumEngineProvider(defaults = PdfiumDefaults(scroll = true))
+
 internal fun nitroPreferencesToPdf(prefs: Preferences): ReadiumPdfPreferences {
   return try {
     ReadiumPdfPreferences(
       fit = prefs.fit?.let { parseFit(it) },
       pageSpacing = prefs.pageSpacing,
       readingProgression = prefs.readingProgression?.let { parseReadingProgression(it) },
+      scroll = prefs.scroll,
       scrollAxis = prefs.scrollAxis?.let { parseAxis(it) },
     )
   } catch (e: IllegalArgumentException) {
@@ -419,12 +431,13 @@ internal fun readiumCapabilities(
 
   val pdfEditor = (navigator as? PdfNavigatorFragment<*, *>)?.let { nav ->
     val current = preferences?.let { nitroPreferencesToPdf(it) } ?: ReadiumPdfPreferences()
-    PdfNavigatorFactory(publication, PdfiumEngineProvider()).createPreferencesEditor(current)
+    PdfNavigatorFactory(publication, pdfEngineProvider()).createPreferencesEditor(current)
   }
 
   return Capabilities(
     // Shared Preferences
     readingProgression = epubEditor?.readingProgression?.isEffective ?: pdfEditor?.readingProgression?.isEffective ?: false,
+    scroll = epubEditor?.scroll?.isEffective ?: pdfEditor?.scroll?.isEffective ?: false,
 
     // EPUB-only Preferences
     backgroundColor = epubEditor?.backgroundColor?.isEffective ?: false,
@@ -442,7 +455,6 @@ internal fun readiumCapabilities(
     paragraphIndent = epubEditor?.paragraphIndent?.isEffective ?: false,
     paragraphSpacing = epubEditor?.paragraphSpacing?.isEffective ?: false,
     publisherStyles = epubEditor?.publisherStyles?.isEffective ?: false,
-    scroll = epubEditor?.scroll?.isEffective ?: false,
     spread = epubEditor?.spread?.isEffective ?: false,
     textAlign = epubEditor?.textAlign?.isEffective ?: false,
     textColor = epubEditor?.textColor?.isEffective ?: false,

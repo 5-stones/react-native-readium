@@ -36,7 +36,7 @@ type Spread = 'auto' | 'never' | 'always';
  * A control that shows nothing until it is tapped looks broken, so each of
  * these displays the value in force rather than the value chosen. The numbers
  * come from Readium: `columnCount` and `spread` default to `auto`, and the PDF
- * navigator opens at `fit: width`, `scrollAxis: vertical`.
+ * navigator opens scrolling, at `fit: width`, `scrollAxis: vertical`.
  */
 const UNSET = {
   columnCount: 'auto',
@@ -51,6 +51,9 @@ export const PreferencesEditor = ({
   capabilities,
 }: Props) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  // Left unset, PDFs scroll and EPUBs paginate. Only PDFs respond to `fit`.
+  const isScrolling = preferences.scroll ?? capabilities?.fit ?? false;
 
   const nextAppearance = useCallback((theme?: Theme) => {
     if (theme === 'light') {
@@ -148,7 +151,7 @@ export const PreferencesEditor = ({
   const handleScrollChange = () => {
     onChange({
       ...preferences,
-      scroll: !preferences.scroll,
+      scroll: !isScrolling,
     });
   };
 
@@ -316,7 +319,7 @@ export const PreferencesEditor = ({
                 activeOpacity={0.7}
               >
                 <Text style={styles.themeButtonText}>
-                  {preferences.scroll ? 'Scrolling' : 'Paginated'}
+                  {isScrolling ? 'Scrolling' : 'Paginated'}
                 </Text>
               </TouchableOpacity>
             </View>

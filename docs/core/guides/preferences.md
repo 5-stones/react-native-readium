@@ -49,8 +49,22 @@ Each preference's range and default follow Readium's; see the
 (`'horizontal'`, `'vertical'`), `spread`, `pageSpacing`, `offsetFirstPage`, `visibleScrollbar`,
 `backgroundColor` and `readingProgression`.
 
-Support varies by platform: on iOS, PDFs always scroll vertically, one page wide. Check
-`capabilities` to see what applies.
+On Android and iOS, `scroll` chooses between continuous scrolling (`true`) and turning pages
+horizontally (`false`):
+
+```tsx
+<ReadiumView file={file} preferences={{ scroll: false }} />
+```
+
+PDFs scroll vertically unless you set it. `scrollAxis` only applies while scrolling.
+
+On iOS, `spread` can show two pages side by side: `'always'`, or `'auto'` for landscape only. Android
+always shows one.
+
+`scroll` applies to EPUBs too. If you share one set of preferences between formats, setting it to
+`false` for your EPUBs also paginates your PDFs.
+
+Support for the rest varies by platform. Check `capabilities` to see what applies.
 
 ## Knowing which preferences apply
 

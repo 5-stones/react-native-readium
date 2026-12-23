@@ -11,7 +11,7 @@ import android.view.*
 import androidx.fragment.app.commitNow
 import androidx.lifecycle.ViewModelProvider
 import com.reactnativereadium.R
-import org.readium.adapter.pdfium.navigator.PdfiumEngineProvider
+import com.reactnativereadium.utils.pdfEngineProvider
 import org.readium.adapter.pdfium.navigator.PdfiumPreferences
 import org.readium.adapter.pdfium.navigator.PdfiumSettings
 import org.readium.adapter.pdfium.navigator.PdfiumPreferencesEditor
@@ -19,7 +19,6 @@ import org.readium.r2.navigator.Navigator
 import org.readium.r2.navigator.pdf.PdfNavigatorFactory
 import org.readium.r2.navigator.pdf.PdfNavigatorFragment
 import org.readium.r2.navigator.preferences.Configurable
-import org.readium.r2.navigator.preferences.Fit
 import org.readium.r2.shared.ExperimentalReadiumApi
 import org.readium.r2.shared.publication.Locator
 import org.readium.r2.shared.publication.Publication
@@ -69,13 +68,13 @@ class PdfReaderFragment : VisualReaderFragment() {
 
     navigatorFactory = PdfNavigatorFactory(
       publication = publication,
-      pdfEngineProvider = PdfiumEngineProvider()
+      pdfEngineProvider = pdfEngineProvider()
     )
 
     childFragmentManager.fragmentFactory =
       navigatorFactory.createFragmentFactory(
         initialLocator = model.initialLocation,
-        initialPreferences = PdfiumPreferences(fit = Fit.WIDTH) + userPreferences
+        initialPreferences = userPreferences
       )
 
     setHasOptionsMenu(true)
