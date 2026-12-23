@@ -42,7 +42,7 @@
     "prettier": "2.8.8",
     "react": "19.2.3",
     "react-native": "0.87.1",
-    "react-native-nitro-modules": "^0.35.0",
+    "react-native-nitro-modules": "^0.37.2",
     "typescript": "^6.0.3"
   },
   "commitlint": {
