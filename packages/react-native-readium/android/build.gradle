@@ -40,6 +40,9 @@ def reactNativeArchitectures() {
 
 android {
   compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
+  // Match the app's NDK: a newer one links against C++ runtime symbols that the app's
+  // libc++_shared.so lacks, which crashes on launch.
+  ndkVersion getExtOrDefault('ndkVersion')
   namespace "com.reactnativereadium"
   defaultConfig {
     minSdkVersion 24

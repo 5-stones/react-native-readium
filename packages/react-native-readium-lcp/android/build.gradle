@@ -42,6 +42,9 @@ def readium_version = '3.3.0'
 
 android {
   compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
+  // Match the app's NDK: a newer one links against C++ runtime symbols that the app's
+  // libc++_shared.so lacks, which crashes on launch.
+  ndkVersion getExtOrDefault('ndkVersion')
   namespace "com.reactnativereadiumlcp"
   defaultConfig {
     minSdkVersion 24
