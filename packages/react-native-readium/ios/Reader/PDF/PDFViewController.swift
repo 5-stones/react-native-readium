@@ -14,21 +14,26 @@ class PDFViewController: ReaderViewController {
         bookId: String
     ) throws {
         // The navigator derives `displayMode`, `displaysAsBook` and the scale
-        // factors from these preferences, so the reading layout is expressed
-        // here rather than set on the `PDFDocumentView` after the fact.
-        var preferences = PDFPreferences()
-        preferences.scroll = true
-        preferences.scrollAxis = .vertical
-        // One page at a time, scaled to fit - i.e. `.singlePageContinuous`.
-        preferences.spread = .never
-        preferences.fit = .width
-        preferences.offsetFirstPage = false
+        // factors from its settings, so the reading layout is expressed here
+        // rather than set on the `PDFDocumentView` after the fact.
+        //
+        // These are defaults rather than initial preferences because each new
+        // set of preferences replaces the last, so one that leaves `scroll` out
+        // would otherwise switch the reader to pages.
+        let defaults = PDFDefaults(
+            // One page wide, scaled to fit - i.e. `.singlePageContinuous`.
+            fit: .width,
+            offsetFirstPage: false,
+            scroll: true,
+            scrollAxis: .vertical,
+            spread: .never
+        )
 
         let navigator = try PDFNavigatorViewController(
             publication: publication,
             initialLocation: locator,
             config: PDFNavigatorViewController.Configuration(
-                preferences: preferences
+                defaults: defaults
             )
         )
 
