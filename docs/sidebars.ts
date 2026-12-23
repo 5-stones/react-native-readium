@@ -43,7 +43,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Migration guides',
-      items: ['migration/v5'],
+      items: ['migration/v6', 'migration/v5'],
     },
   ],
 };

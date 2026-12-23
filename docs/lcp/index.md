@@ -21,7 +21,7 @@ Decryption stays native, so protected books read as fast as unprotected ones.
 
 ## Requirements
 
-- `react-native-readium` 5.3.0 or later.
+- `react-native-readium` 6.0.0 or later.
 - **liblcp**, EDRLab's private pre-compiled library (`R2LCPClient` on iOS). This package can't
   ship it: [contact EDRLab](https://www.edrlab.org/contact/) for it and for its integration
   instructions. They provide test and production builds.

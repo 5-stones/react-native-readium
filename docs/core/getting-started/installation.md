@@ -8,8 +8,8 @@ title: Installation
 yarn add react-native-readium react-native-nitro-modules
 ```
 
-The library is built with [Nitro Modules](https://nitro.margelo.com/) and works with both the old
-and new React Native architectures.
+Requirements: React Native 0.87 or later, and `react-native-nitro-modules` 0.37.2 or later. The
+library is built with [Nitro Modules](https://nitro.margelo.com/).
 
 ## iOS
 
@@ -49,7 +49,8 @@ cd ios && pod install
 
 Requirements:
 
-- `compileSdkVersion` 31 or later.
+- `compileSdkVersion` 37 or later.
+- Android Gradle Plugin 9.1 or later. React Native 0.87 comes with 9.2.
 - JDK 17.
 - Kotlin 2.3.20 or later. Readium's Kotlin toolkit is compiled against that version; older
   compilers fail with "compiled with an incompatible version of Kotlin".
@@ -57,7 +58,7 @@ Requirements:
 ```groovy title="android/build.gradle"
 buildscript {
     ext {
-        compileSdkVersion = 36
+        compileSdkVersion = 37
         kotlinVersion = "2.3.20"
     }
 }
