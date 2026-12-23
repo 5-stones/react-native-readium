@@ -1,7 +1,6 @@
 package com.margelo.nitro.reactnativereadium
 
 import android.util.Log
-import android.view.Choreographer
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -65,7 +64,6 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
   private var openGeneration = 0
   private var isAttached = false
   private var isDestroyed = false
-  private var frameCallback: Choreographer.FrameCallback? = null
 
   override val view: View get() = hostView
 
@@ -339,15 +337,6 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
   private fun teardownFragment() {
     liveInstances.remove(instanceId)
 
-    frameCallback?.let {
-      try {
-        Choreographer.getInstance().removeFrameCallback(it)
-      } catch (e: Exception) {
-        Log.w(TAG, "Failed to remove frame callback during teardown: ${e.message}")
-      }
-    }
-    frameCallback = null
-
     fragment?.let { frag ->
       try {
         findActivity()?.supportFragmentManager
@@ -477,7 +466,6 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
 
     fragment = frag
     isFragmentAdded = true
-    setupLayout()
 
     val activity = findActivity()
     if (activity == null) {
@@ -569,17 +557,6 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
     }
   }
 
-  private fun setupLayout() {
-    frameCallback = object : Choreographer.FrameCallback {
-      override fun doFrame(frameTimeNanos: Long) {
-        manuallyLayoutChildren()
-        hostView.viewTreeObserver.dispatchOnGlobalLayout()
-        Choreographer.getInstance().postFrameCallback(this)
-      }
-    }
-    frameCallback?.let { Choreographer.getInstance().postFrameCallback(it) }
-  }
-
   /**
    * Gives [hostView] an id that FragmentManager will resolve back to it, and
    * returns that id.
@@ -614,21 +591,6 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
 
     Log.w(TAG, "addFragment: could not find a non-colliding container id for hostView")
     return hostView.id
-  }
-
-  private fun manuallyLayoutChildren() {
-    val w = hostView.measuredWidth
-    val h = hostView.measuredHeight
-    if (w <= 0 || h <= 0) return
-
-    for (i in 0 until hostView.childCount) {
-      val child = hostView.getChildAt(i)
-      child.measure(
-        View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
-        View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
-      )
-      child.layout(0, 0, w, h)
-    }
   }
 
   private fun findActivity(): FragmentActivity? {

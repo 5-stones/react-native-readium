@@ -42,6 +42,53 @@ class ReaderHostView(context: Context) : FrameLayout(context) {
    */
   private var verticalScroller: View? = null
 
+  private var relayoutPosted = false
+
+  /**
+   * React Native lays views out itself and ignores `requestLayout`, so a request
+   * from the reader would go unanswered. Answer it here, once per batch.
+   */
+  override fun requestLayout() {
+    super.requestLayout()
+    scheduleRelayout()
+  }
+
+  override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+    super.onSizeChanged(w, h, oldw, oldh)
+    // React Native resized us without a layout pass, so listeners weren't told.
+    scheduleRelayout()
+  }
+
+  private fun scheduleRelayout() {
+    if (relayoutPosted) return
+    relayoutPosted = true
+    post {
+      relayoutPosted = false
+      relayout()
+    }
+  }
+
+  private fun relayout() {
+    if (width <= 0 || height <= 0) return
+    measure(
+      MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+      MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
+    )
+    layout(left, top, right, bottom)
+    // Readium's fixed-layout EPUB pages position themselves from this callback.
+    viewTreeObserver.dispatchOnGlobalLayout()
+
+    // A request made while we were laying out never reaches `requestLayout`.
+    // Hidden children are skipped by layout, so theirs would stay pending.
+    for (i in 0 until childCount) {
+      val child = getChildAt(i)
+      if (child.visibility != View.GONE && child.isLayoutRequested) {
+        scheduleRelayout()
+        return
+      }
+    }
+  }
+
   // Only dispatchTouchEvent is overridden: it sees every event in the stream,
   // whereas onInterceptTouchEvent runs inside it and would double-process them.
   override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
@@ -68,10 +115,9 @@ class ReaderHostView(context: Context) : FrameLayout(context) {
 
       MotionEvent.ACTION_POINTER_DOWN -> {
         // A second finger means pinch-to-zoom, which is always content
-        // interaction and never a drag on the parent.
-        if (verticalScroller != null) {
-          claim()
-        }
+        // interaction and never a drag on the parent. That holds even when
+        // nothing scrolls vertically, as with a page that fits the screen.
+        claim()
       }
 
       MotionEvent.ACTION_MOVE -> {
