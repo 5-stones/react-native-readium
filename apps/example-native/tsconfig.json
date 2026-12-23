@@ -9,7 +9,6 @@
     "isolatedModules": true,
     "jsx": "react-native",
     "lib": ["es2020", "DOM", "DOM.Iterable"],
-    "baseUrl": ".",
     "paths": {
       "react-native-readium": [
         "../../packages/react-native-readium/src/index.tsx"

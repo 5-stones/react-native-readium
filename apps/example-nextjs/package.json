@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.2.14",
-    "@react-native-community/slider": "^5.1.2",
+    "@react-native-community/slider": "^5.2.3",
     "@react-navigation/native": "^7.0.15",
     "@react-navigation/native-stack": "^7.2.1",
     "@rneui/base": "^5.0.0",
@@ -29,16 +29,16 @@
     "raf": "^3.4.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-native": "0.86.2",
+    "react-native": "0.87.1",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.32.0",
     "react-native-readium": "workspace:*",
-    "react-native-reanimated": "4.6.0-nightly-20260818-2a121ea78",
-    "react-native-safe-area-context": "^5.6.2",
-    "react-native-screens": "^4.19.0",
+    "react-native-reanimated": "4.9.0",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-screens": "^4.31.0",
     "react-native-vector-icons": "^9.1.0",
     "react-native-web": "0.21.1",
-    "react-native-worklets": "0.13.0-nightly-20260818-2a121ea78",
+    "react-native-worklets": "0.15.0",
     "webpack": "5.102.1"
   },
   "devDependencies": {
@@ -48,7 +48,7 @@
     "eslint": "9.37.0",
     "next-compose-plugins": "2.2.1",
     "prettier": "3.6.2",
-    "typescript": "5.8.3"
+    "typescript": "^6.0.3"
   },
   "installConfig": {
     "selfReferences": false

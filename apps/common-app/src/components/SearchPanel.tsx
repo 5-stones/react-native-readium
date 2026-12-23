@@ -10,6 +10,7 @@ import {
   Modal,
   Platform,
 } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import type {
   Locator,
@@ -44,7 +45,7 @@ export const SearchPanel: React.FC<SearchPanelProps> = ({
   const [visible, setVisible] = useState(false);
   const [query, setQuery] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const handleOpen = useCallback(() => setVisible(true), []);
 
@@ -194,7 +195,7 @@ export const SearchPanel: React.FC<SearchPanelProps> = ({
                   size="small"
                   color="#555"
                 />
-              ) : null
+              ) : undefined
             }
           />
         </>

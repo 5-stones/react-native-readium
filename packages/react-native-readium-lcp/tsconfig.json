@@ -1,10 +1,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
       "react-native-readium-lcp": ["./src/index"]
     },
+    "rootDir": "./src",
     "outDir": "./lib"
   },
   "include": ["src"],
