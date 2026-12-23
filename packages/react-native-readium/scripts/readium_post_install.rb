@@ -66,4 +66,38 @@ def readium_post_install(installer)
       end
     end
   end
+
+  readium_raise_bundle_deployment_targets(installer)
+end
+
+# Raises resource bundles that support older iOS versions than the app to the app's minimum.
+#
+# Xcode 27.3 fails the build for any target below iOS 15. React Native raises each
+# pod's main target but not its resource bundles, and two of Readium's dependencies
+# (CryptoSwift and ReadiumZIPFoundation) have bundles set to iOS 11 and 13.
+#
+# Targets that hold code are left alone, so no pod compiles differently.
+def readium_raise_bundle_deployment_targets(installer)
+  setting = 'IPHONEOS_DEPLOYMENT_TARGET'
+  # With `generate_multiple_pod_projects`, each pod has a project of its own.
+  projects = installer.generated_projects || [installer.pods_project]
+
+  projects.compact.each do |project|
+    project.targets.each do |target|
+      next unless target.respond_to?(:product_type)
+      next unless target.product_type == 'com.apple.product-type.bundle'
+
+      target.build_configurations.each do |config|
+        # CocoaPods sets this to the lowest minimum of the app's targets.
+        minimum = project.build_settings(config.name)&.fetch(setting, nil).to_s
+        current = config.build_settings[setting].to_s
+        # Skips unset values and Xcode variables, such as `$(inherited)`.
+        next unless [minimum, current].all? { |version| version.match?(/\A\d+(\.\d+)*\z/) }
+
+        if Gem::Version.new(current) < Gem::Version.new(minimum)
+          config.build_settings[setting] = minimum
+        end
+      end
+    end
+  end
 end
