@@ -1,10 +1,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
       "react-native-readium": ["./src/index"]
     },
+    "rootDir": "./",
     "outDir": "./lib"
   },
   "include": ["src", "dita.d.ts"],

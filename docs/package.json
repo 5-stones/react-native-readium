@@ -28,7 +28,7 @@
     "typedoc": "0.28.20",
     "typedoc-docusaurus-theme": "1.4.3",
     "typedoc-plugin-markdown": "4.13.1",
-    "typescript": "^5.8.3"
+    "typescript": "^6.0.3"
   },
   "browserslist": {
     "production": [
