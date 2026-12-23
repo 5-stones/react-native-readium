@@ -29,8 +29,8 @@ Pod::Spec.new do |s|
   s.module_name   = "NitroReadiumLCP"
 
   # Must match the Readium version react-native-readium is built against.
-  s.dependency 'ReadiumShared', '~> 3.11.0'
-  s.dependency 'ReadiumLCP',    '~> 3.11.0'
+  s.dependency 'ReadiumShared', '~> 3.11.1'
+  s.dependency 'ReadiumLCP',    '~> 3.11.1'
   # Provides the content protection registry this pod registers into.
   s.dependency 'react-native-readium'
   # liblcp, when the app's Podfile links it with readium_lcp_pods; ios/LiblcpClient.swift adapts it.
