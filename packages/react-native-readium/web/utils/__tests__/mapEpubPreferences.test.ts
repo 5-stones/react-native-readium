@@ -17,13 +17,9 @@ describe('mapEpubPreferences', () => {
     });
   });
 
-  /** The deprecated numerals keep working, so no consumer has to be rewritten. */
-  it('still sends the deprecated numerals', () => {
-    expect(mapEpubPreferences({ columnCount: '1' })).toMatchObject({
-      columnCount: 1,
-    });
+  it('sends a count it does not know as no count at all', () => {
     expect(mapEpubPreferences({ columnCount: '2' })).toMatchObject({
-      columnCount: 2,
+      columnCount: null,
     });
   });
 

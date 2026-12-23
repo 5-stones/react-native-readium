@@ -53,11 +53,9 @@ export interface EpubPreferences {
   /**
    * How many columns a reflowable publication is laid out in.
    *
-   * A string on the wire rather than a named union, which is the one
-   * concession in this file: nitrogen turns a union into a native enum, and
-   * `'1'` becomes the Swift case `.1`, which does not compile. The public
-   * type narrows it — see {@link ReaderColumnCount} — and each platform
-   * parses it.
+   * A string on the wire rather than a named union, so each platform can
+   * ignore a value it does not know. The public type narrows it — see
+   * {@link ReaderColumnCount}.
    */
   columnCount?: string;
   /**

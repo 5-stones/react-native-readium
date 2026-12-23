@@ -66,12 +66,8 @@ private func parseFit(_ fit: ReaderFit) -> ReadiumNavigator.Fit {
 /**
  The column count, which crosses the bridge as a string.
 
- Not a generated enum, because nitrogen would name the case for `'1'` `.1`,
- which does not compile — so this is the one preference parsed by hand, and the
+ Not a generated enum, so this is the one preference parsed by hand, and the
  one that has to answer for a value it does not know.
-
- `'1'` and `'2'` are the deprecated spellings of `'one'` and `'two'`; see
- `ReaderColumnCountLegacy` in `src/interfaces/Preferences.ts`.
  */
 private func parseColumnCount(
   _ columnCount: String
@@ -79,9 +75,9 @@ private func parseColumnCount(
   switch columnCount {
   case "auto":
     return .auto
-  case "one", "1":
+  case "one":
     return .one
-  case "two", "2":
+  case "two":
     return .two
   default:
     return nil

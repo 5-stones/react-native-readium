@@ -300,7 +300,7 @@ The app uses the full react-native-readium API:
 import {
   ReadiumView,
   Decoration,
-  DecorationGroups,
+  DecorationGroup,
   DecorationActivatedEvent,
   Locator,
   Link,

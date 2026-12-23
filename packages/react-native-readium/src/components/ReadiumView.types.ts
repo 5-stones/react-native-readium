@@ -1,4 +1,8 @@
-import type { Preferences, File, PublicationReadyEvent } from '../interfaces';
+import type {
+  Preferences,
+  ReadiumFile,
+  PublicationReadyEvent,
+} from '../interfaces';
 import type { ReadiumViewMethods, ReadiumViewProps } from '../specs';
 
 /**
@@ -61,7 +65,7 @@ export type ReadiumProps = Omit<
    * The publication to open, and where to start. Setting a different `url` opens that
    * publication in the same view.
    */
-  file: File;
+  file: ReadiumFile;
   /**
    * How the reader lays out and styles the publication: theme, font size,
    * margins, …. Readium's defaults apply to anything left out. Check

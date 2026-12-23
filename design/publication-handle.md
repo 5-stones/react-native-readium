@@ -39,17 +39,6 @@ Readium toolkits already have — a `Publication`, then navigators over it.
 - **A loading signal would have somewhere to live.** We built one on the view and withdrew it; see
   below.
 
-## Deprecations to clear in the same release
-
-- **`columnCount: '1' | '2'`** — replaced by `'one'` and `'two'`, both accepted
-  today. The numerals exist because the preference predates the view's own
-  definition carrying its vocabulary; they cannot move into it while they are
-  numerals, since nitrogen names the generated Swift case `.1`, which does not
-  compile (`toLowerCamelCase('_1')` returns `'1'`; the C++ identifier is escaped
-  but the Swift one is not). Dropping them lets `columnCount` be a named union
-  in the spec like every other preference, and lets both platforms parse it with
-  an exhaustive switch instead of by hand.
-
 ## Cost
 
 A breaking change to the whole public API, plus lifetimes we don't currently have to answer: who

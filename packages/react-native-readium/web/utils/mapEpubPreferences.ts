@@ -31,12 +31,9 @@ const PAGE_GUTTER_BASE = 20;
  * `auto` is the absence of a count, which is how the navigator spells it.
  */
 const COLUMN_COUNTS: Record<string, number | null> = {
-  'auto': null,
-  'one': 1,
-  'two': 2,
-  // The deprecated spellings, still accepted; see `ReaderColumnCountLegacy`.
-  '1': 1,
-  '2': 2,
+  auto: null,
+  one: 1,
+  two: 2,
 };
 
 /**
