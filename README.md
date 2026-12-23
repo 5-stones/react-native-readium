@@ -45,8 +45,10 @@ yarn add react-native-readium react-native-nitro-modules
 | Platform | Requirements                                                                                                             |
 | -------- | ------------------------------------------------------------------------------------------------------------------------ |
 | iOS      | iOS 15.1+, Xcode 16.4+. Add Readium's spec repo and the `readium_pods` / `readium_post_install` helpers to your Podfile. |
-| Android  | `compileSdkVersion` 31+, JDK 17, Kotlin 2.3.20+.                                                                         |
+| Android  | `compileSdkVersion` 37+, Android Gradle Plugin 9.1+, JDK 17, Kotlin 2.3.20+.                                             |
 | Web      | `file.url` points to the `manifest.json` of an unpacked EPUB served over HTTP.                                           |
+
+Requires React Native 0.87 or later and `react-native-nitro-modules` 0.37.2 or later.
 
 See [Installation](https://5-stones.github.io/react-native-readium/docs/getting-started/installation) for the
 full setup on each platform.
@@ -79,12 +81,12 @@ search, LCP and the full API.
 
 ## Supported formats
 
-| Format | Support            | Notes                       |
-| ------ | ------------------ | --------------------------- |
-| EPUB 2 | :white_check_mark: |                             |
-| EPUB 3 | :white_check_mark: |                             |
-| PDF    | :white_check_mark: | Scrolling, fitted to width. |
-| CBZ    | :x:                | On the roadmap.             |
+| Format | Support            | Notes                                       |
+| ------ | ------------------ | ------------------------------------------- |
+| EPUB 2 | :white_check_mark: |                                             |
+| EPUB 3 | :white_check_mark: |                                             |
+| PDF    | :white_check_mark: | Scrolling, or paginated on iOS and Android. |
+| CBZ    | :x:                | On the roadmap.                             |
 
 For LCP-protected publications, add
 [`react-native-readium-lcp`](./packages/react-native-readium-lcp).
