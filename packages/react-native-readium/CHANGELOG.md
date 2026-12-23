@@ -1,3 +1,44 @@
+
+
+# [6.0.0-rc.0](https://github.com/5-stones/react-native-readium/compare/v5.3.0...v6.0.0-rc.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **android:** build with the app's NDK version ([f0bede4](https://github.com/5-stones/react-native-readium/commit/f0bede408729acf63a0b76c05de386adaf648871))
+* **android:** make pinch-to-zoom smoother in PDFs ([4176187](https://github.com/5-stones/react-native-readium/commit/4176187cb01f3b39a154457afac0907926843d73))
+* **android:** turn pdf pages on edge taps, as in the epub reader ([f5cd30c](https://github.com/5-stones/react-native-readium/commit/f5cd30cc81bc8a20940ea54ceeb6261e64df5809))
+* **ios:** raise resource bundles below the app's minimum iOS version ([6bcb4e8](https://github.com/5-stones/react-native-readium/commit/6bcb4e86657c26a97a448e5fbb63ccb5908bda7b))
+* **ios:** update Readium to 3.11.1 and keep PDFs scrolling ([175f264](https://github.com/5-stones/react-native-readium/commit/175f26454d3d580effd5f14020516a2491ecfb54))
+
+
+### Features
+
+* **android, ios, web:** remove deprecated names ([9bb90ae](https://github.com/5-stones/react-native-readium/commit/9bb90ae8368f8224146f8aea3f72148d6594c8da))
+* **android, ios:** support react-native 0.87 ([f76a4f2](https://github.com/5-stones/react-native-readium/commit/f76a4f24273af2a632651623fc7a3dd4e897e6d0))
+* **android:** update Readium to 3.4.0 and support scroll for PDFs ([fa2be46](https://github.com/5-stones/react-native-readium/commit/fa2be46217e8928d75b1c408c204168df3a2f201))
+
+
+### BREAKING CHANGES
+
+* **android, ios, web:** `columnCount` no longer accepts '1' and '2'; use 'one'
+and 'two'. The types `File`, `DecorationGroups` and
+`ReaderColumnCountLegacy` are gone; use `ReadiumFile`,
+`DecorationGroup[]` and `ReaderColumnCount`. On web, `nextPage()` and
+`prevPage()` are gone; use `goForward()` and `goBackward()`.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+* **android:** requires compileSdkVersion 37 and Android Gradle
+Plugin 9.1 or later. PDF positions saved on Android by earlier versions
+reopen one page too far. PDFs are paginated when `scroll` is false,
+which Android used to ignore.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+* **android, ios:** requires react-native 0.87 or later and
+react-native-nitro-modules 0.37.2 or later.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
 # [5.3.0](https://github.com/5-stones/react-native-readium/compare/v5.2.0...v5.3.0) (2026-10-14)
 
 ### Bug Fixes
