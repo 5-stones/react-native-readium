@@ -6,26 +6,10 @@ import type {
 export type { ReaderFontFamily };
 
 /**
- * The column counts kept for compatibility.
- *
- * @deprecated Use `'one'` and `'two'`. These are removed in the next major,
- * which is also when the vocabulary can move into the view's own definition:
- * see `design/publication-handle.md`.
- */
-export type ReaderColumnCountLegacy = '1' | '2';
-
-/**
  * How many columns a reflowable publication is laid out in: one, two, or
  * whatever suits the viewport.
- *
- * `'1'` and `'2'` still work and are deprecated; see
- * {@link ReaderColumnCountLegacy}.
  */
-export type ReaderColumnCount =
-  | 'auto'
-  | 'one'
-  | 'two'
-  | ReaderColumnCountLegacy;
+export type ReaderColumnCount = 'auto' | 'one' | 'two';
 
 /**
  * How the reader lays out and styles a publication: theme, font size, margins
@@ -43,8 +27,7 @@ export interface Preferences
   /**
    * How many columns a reflowable publication is laid out in.
    *
-   * Narrowed here rather than in the view's own definition, where it would be
-   * generated as a native enum with a case called `1`. See
+   * Narrowed here because the view's own definition takes any string. See
    * {@link ReaderColumnCount}.
    */
   columnCount?: ReaderColumnCount;

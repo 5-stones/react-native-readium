@@ -4,7 +4,6 @@ import { useDeepCompareEffect } from 'use-deep-compare';
 
 import type {
   Decoration,
-  DecorationGroups,
   DecorationActivatedEvent,
   DecorationStyle,
 } from '../../src/interfaces';
@@ -69,7 +68,7 @@ const toNavigatorDecoration = (decoration: Decoration) => {
  */
 export const useDecorationsObserver = (
   navigator: EpubNavigator | null | undefined,
-  decorations: DecorationGroups | undefined,
+  decorations: Record<string, Decoration[]> | undefined,
   onDecorationActivated?: (event: DecorationActivatedEvent) => void
 ) => {
   /** Read by the observer, so a new callback does not re-register it. */

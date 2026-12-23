@@ -131,17 +131,13 @@ private fun parseTheme(value: ReaderTheme): Theme = when (value) {
 /**
  * The column count, which crosses the bridge as a string.
  *
- * Not a generated enum, because nitrogen would name the case for `'1'` in a
- * way Swift cannot spell — so this is the one preference parsed by hand, and
- * the one that has to answer for a value it does not know.
- *
- * `'1'` and `'2'` are the deprecated spellings of `'one'` and `'two'`; see
- * `ReaderColumnCountLegacy` in `src/interfaces/Preferences.ts`.
+ * Not a generated enum, so this is the one preference parsed by hand, and the
+ * one that has to answer for a value it does not know.
  */
 private fun parseColumnCount(value: String): ColumnCount? = when (value) {
   "auto" -> ColumnCount.AUTO
-  "one", "1" -> ColumnCount.ONE
-  "two", "2" -> ColumnCount.TWO
+  "one" -> ColumnCount.ONE
+  "two" -> ColumnCount.TWO
   else -> {
     Log.w(TAG, "Ignoring unknown columnCount '$value'")
     null

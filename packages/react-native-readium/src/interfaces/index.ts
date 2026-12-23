@@ -47,8 +47,3 @@ export type {
   SelectionEvent,
   ZoomEvent,
 } from '../specs';
-
-/**
- * @deprecated Use ReadiumFile instead
- */
-export type { ReadiumFile as File } from '../specs';

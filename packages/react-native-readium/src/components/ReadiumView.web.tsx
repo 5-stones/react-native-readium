@@ -14,7 +14,7 @@ import { toPublicationErrorEvent } from '../utils/publicationError';
 import type { Preferences } from '../interfaces';
 import type {
   ReadiumProps as BaseReadiumProps,
-  ReadiumViewRef as BaseReadiumViewRef,
+  ReadiumViewRef,
 } from './ReadiumView.types';
 
 export type ReadiumProps = BaseReadiumProps & {
@@ -22,12 +22,7 @@ export type ReadiumProps = BaseReadiumProps & {
   width?: number;
 };
 
-export type ReadiumViewRef = BaseReadiumViewRef & {
-  /** @deprecated Use goForward() */
-  nextPage: () => void;
-  /** @deprecated Use goBackward() */
-  prevPage: () => void;
-};
+export type { ReadiumViewRef };
 
 /** One object for every render, so effects that depend on `preferences` don't rerun. */
 const NO_PREFERENCES: Preferences = {};
@@ -58,7 +53,7 @@ export const ReadiumView = React.forwardRef<ReadiumViewRef, ReadiumProps>(
     const [container, setContainer] = useState<HTMLElement | null>(null);
     const [currentPosition, setCurrentPosition] = useState<number | null>(null);
 
-    // Convert DecorationGroup[] to DecorationGroups record for web hooks
+    // Key the groups by name for the web hooks
     const decorationsRecord = decorations
       ? Object.fromEntries(decorations.map((g) => [g.name, g.decorations]))
       : undefined;
@@ -146,14 +141,6 @@ export const ReadiumView = React.forwardRef<ReadiumViewRef, ReadiumProps>(
         zoomOut: () => pdfNavigator?.zoomOut(),
         setZoom: (scale) => pdfNavigator?.setZoom(scale),
         resetZoom: () => pdfNavigator?.resetZoom(),
-        /** @deprecated Use goForward() */
-        nextPage: () => {
-          navigator?.goForward(true, () => {});
-        },
-        /** @deprecated Use goBackward() */
-        prevPage: () => {
-          navigator?.goBackward(true, () => {});
-        },
       }),
       [navigator, pdfNavigator]
     );
