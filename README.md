@@ -118,6 +118,7 @@ Each package releases on its own, from its own directory:
 ```sh
 cd packages/react-native-readium   # or packages/react-native-readium-lcp
 yarn release                       # or: yarn release minor / major / 5.3.0
+yarn release --preRelease=rc       # the next release candidate, tagged `rc` on npm
 ```
 
 That runs [release-it](https://github.com/release-it/release-it), which:
@@ -128,8 +129,9 @@ That runs [release-it](https://github.com/release-it/release-it), which:
 2. snapshots the documentation for a new major or minor, via the `after:bump` hook
    (`docs/scripts/cut-docs-version.js`) — `X.Y.0` becomes docs version `X.Y`, and the snapshot is
    staged so it lands in the release commit. Patches and prereleases don't cut one;
-3. commits as `chore: release X.Y.Z`, tags `vX.Y.Z`, and publishes to npm. It does not create a
-   GitHub release; the tag is the record.
+3. publishes to npm, pausing for you to approve it in the browser if your account uses two-factor
+   authentication, then commits as `chore: release X.Y.Z`, tags it and pushes. It does not create
+   a GitHub release; the tag is the record.
 
 Nothing else needs doing by hand: the package's `prepare` script builds `lib/` before publishing,
 and the tag is what the docs site builds from.

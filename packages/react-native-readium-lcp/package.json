@@ -56,16 +56,17 @@
   },
   "devDependencies": {
     "@react-native/jest-preset": "0.87.1",
-    "@release-it/conventional-changelog": "^5.0.0",
+    "@release-it/conventional-changelog": "^10.0.6",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.2.0",
+    "conventional-changelog-angular": "^8.3.1",
     "jest": "^29.6.3",
     "nitrogen": "^0.37.2",
     "react": "19.2.3",
     "react-native": "0.87.1",
     "react-native-nitro-modules": "^0.37.2",
     "react-native-readium": "workspace:*",
-    "release-it": "^15.0.0",
+    "release-it": "^19.2.4",
     "rimraf": "^5.0.7",
     "typescript": "^6.0.3"
   },
@@ -87,7 +88,13 @@
       "tagName": "react-native-readium-lcp@${version}"
     },
     "npm": {
-      "publish": true
+      "publish": true,
+      "versionArgs": [
+        "--no-workspaces"
+      ],
+      "publishArgs": [
+        "--no-workspaces"
+      ]
     },
     "github": {
       "release": false
@@ -96,7 +103,12 @@
       "@release-it/conventional-changelog": {
         "preset": "angular",
         "infile": "CHANGELOG.md",
-        "path": ".",
+        "tagOpts": {
+          "prefix": "react-native-readium-lcp@"
+        },
+        "commitsOpts": {
+          "path": "."
+        },
         "gitRawCommitsOpts": {
           "path": "."
         }
