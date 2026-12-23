@@ -16,9 +16,12 @@ import org.readium.adapter.pdfium.navigator.PdfiumPreferences
 import org.readium.adapter.pdfium.navigator.PdfiumSettings
 import org.readium.adapter.pdfium.navigator.PdfiumPreferencesEditor
 import org.readium.r2.navigator.Navigator
+import org.readium.r2.navigator.OverflowableNavigator
+import org.readium.r2.navigator.input.InputListener
 import org.readium.r2.navigator.pdf.PdfNavigatorFactory
 import org.readium.r2.navigator.pdf.PdfNavigatorFragment
 import org.readium.r2.navigator.preferences.Configurable
+import org.readium.r2.navigator.util.DirectionalNavigationAdapter
 import org.readium.r2.shared.ExperimentalReadiumApi
 import org.readium.r2.shared.publication.Locator
 import org.readium.r2.shared.publication.Publication
@@ -30,6 +33,9 @@ class PdfReaderFragment : VisualReaderFragment() {
   override lateinit var navigator: Navigator
   override lateinit var publication: Publication
   private lateinit var factory: ReaderViewModel.Factory
+
+  // Retained so onDestroyView can remove it: CompositeInputListener.add does not dedupe.
+  private var tapInputListener: InputListener? = null
 
   private var pendingPreferences: PdfiumPreferences? = null
   private lateinit var userPreferences: PdfiumPreferences
@@ -102,9 +108,27 @@ class PdfReaderFragment : VisualReaderFragment() {
     }
 
     navigator = childFragmentManager.findFragmentByTag(navigatorFragmentTag) as Navigator
+
+    // Turns pages on left/right edge taps and arrow/space keys, as in the EPUB reader. Taps are
+    // ignored in scroll mode. Animated to match iOS.
+    (navigator as? OverflowableNavigator)?.let { pdfNavigator ->
+      val tapListener = DirectionalNavigationAdapter(pdfNavigator, animatedTransition = true)
+      tapInputListener = tapListener
+      pdfNavigator.addInputListener(tapListener)
+    }
+
     applyPendingPreferencesIfNeeded()
 
     return view
+  }
+
+  override fun onDestroyView() {
+    // Checked: onCreateView can fail before navigator is assigned.
+    if (this::navigator.isInitialized) {
+      tapInputListener?.let { (navigator as? OverflowableNavigator)?.removeInputListener(it) }
+    }
+    tapInputListener = null
+    super.onDestroyView()
   }
 
   fun updatePreferences(pdfPreferences: PdfiumPreferences) {
